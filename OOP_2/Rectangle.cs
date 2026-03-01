@@ -6,17 +6,19 @@ using System.Threading.Tasks;
 
 namespace OOP_2
 {
-    public class Rectangle
-    {
-        public double Width { get; set; }
-        public double Height { get; set; }
+    #region Question 2
+    //public class Rectangle
+    //{
+    //    public double Width { get; set; }
+    //    public double Height { get; set; }
 
-        public double Area
-        {
-            get
-            {
-                return Width * Height;
-            }
-        }
-    }
+    //    public double Area
+    //    {
+    //        get
+    //        {
+    //            return Width * Height;
+    //        }
+    //    }
+    //}
+#endregion
 }
