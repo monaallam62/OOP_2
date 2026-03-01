@@ -8,86 +8,169 @@ using System.Threading.Tasks;
 namespace OOP_2
 {
     #region Question 5 part2
-    
-    //public struct SeatLocation
-    //{
-    //    public int Row { get; set; }
-    //    public int Column { get; set; }
-    //    public SeatLocation(int row, int column)
-    //    {
-    //        Row = row;
-    //        Column = column;
-    //    }
-    //    public override string ToString()
-    //    {
-    //        return $"Row: {Row}, Column: {Column}";
-    //    }
-    //}
-    //public class Ticket
-    //{
-    //    private string movieName;
-    //    private double price;
-    //    private TicketType type;
-    //    private SeatLocation seat;
+    #region Struct
 
-    //    private static int ticketCounter = 0;
+    public struct SeatLocation
+    {
+        public int Row { get; set; }
+        public int SeatNumber { get; set; }
 
-    //    public int TicketId { get; private set; }
+        public SeatLocation(int row, int seatNumber)
+        {
+            Row = row;
+            SeatNumber = seatNumber;
+        }
 
-    //    public Ticket(string movieName, double price, TicketType type, SeatLocation seat)
-    //    {
-    //        MovieName = movieName;
-    //        Price = price;
-    //        Type = type;
-    //        Seat = seat;
+        public override string ToString()
+        {
+            return $"Row {Row} - Seat {SeatNumber}";
+        }
+    }
 
-    //        ticketCounter++;
-    //        TicketId = ticketCounter;
-    //    }
+    #endregion
 
-    //    public string MovieName
-    //    {
-    //        get { return movieName; }
-    //        set
-    //        {
-    //            if (!string.IsNullOrEmpty(value))
-    //                movieName = value;
-    //        }
-    //    }
+    #region Ticket Class
 
-    //    public double Price
-    //    {
-    //        get { return price; }
-    //        set
-    //        {
-    //            if (value > 0)
-    //                price = value;
-    //        }
-    //    }
-    //    public TicketType Type
-    //    {
-    //        get { return type; }
-    //        set { type = value; }
-    //    }
+    public class Ticket
+    {
+        private static int ticketCounter = 0;
 
-    //    public SeatLocation Seat
-    //    {
-    //        get { return seat; }
-    //        set { seat = value; }
-    //    }
+        private string movieName;
+        private TicketType type;
+        private SeatLocation seat;
+        private double price;
 
-    //    public double PriceAfterTax
-    //    {
-    //        get
-    //        {
-    //            return price * 1.14;
-    //        }
-    //    }
+        public int TicketId { get; }
 
-    //    public static int GetTotalTicketsSold()
-    //    {
-    //        return ticketCounter;
-    //    }
-    //}
+        public string MovieName
+        {
+            get { return movieName; }
+            set
+            {
+                if (!string.IsNullOrEmpty(value))
+                    movieName = value;
+            }
+        }
+
+        public TicketType Type
+        {
+            get { return type; }
+            set { type = value; }
+        }
+
+        public SeatLocation Seat
+        {
+            get { return seat; }
+            set { seat = value; }
+        }
+
+        public double Price
+        {
+            get { return price; }
+            set
+            {
+                if (value > 0)
+                    price = value;
+            }
+        }
+
+        public double PriceAfterTax
+        {
+            get { return price * 1.14; }
+        }
+
+        public Ticket(string movieName, TicketType type, SeatLocation seat, double price)
+        {
+            ticketCounter++;
+            TicketId = ticketCounter;
+
+            MovieName = movieName;
+            Type = type;
+            Seat = seat;
+            Price = price;
+        }
+
+        public static int GetTotalTicketsSold()
+        {
+            return ticketCounter;
+        }
+    }
+
+    #endregion
+
+
+    #region Cinema Class
+
+    public class Cinema
+    {
+        private Ticket[] tickets = new Ticket[20];
+
+        public Ticket this[int index]
+        {
+            get
+            {
+                if (index >= 0 && index < tickets.Length)
+                    return tickets[index];
+                return null;
+            }
+            set
+            {
+                if (index >= 0 && index < tickets.Length)
+                    tickets[index] = value;
+            }
+        }
+
+        public bool AddTicket(Ticket t)
+        {
+            for (int i = 0; i < tickets.Length; i++)
+            {
+                if (tickets[i] == null)
+                {
+                    tickets[i] = t;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public Ticket GetMovieByName(string movieName)
+        {
+            foreach (var ticket in tickets)
+            {
+                if (ticket != null && ticket.MovieName == movieName)
+                    return ticket;
+
+            }
+            return null;
+        }
+    }
+
+    #endregion
+
+
+    #region BookingHelper
+
+    public static class BookingHelper
+    {
+        private static int bookingCounter = 0;
+
+        public static double CalcGroupDiscount(int numberOfTickets, double pricePerTicket)
+        {
+            double total = numberOfTickets * pricePerTicket;
+
+            if (numberOfTickets >= 5)
+                return total * 0.9;
+
+            return total;
+        }
+
+        public static string GenerateBookingReference()
+        {
+            bookingCounter++;
+            return $"BK-{bookingCounter}";
+        }
+    }
+
+    #endregion
     #endregion
 }
