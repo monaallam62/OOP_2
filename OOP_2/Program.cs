@@ -129,9 +129,27 @@ namespace OOP_2
             // return names.FirstOrDefault(n => n == name);
             //          }
             //          }
-        #endregion
-        #endregion
+            #endregion
+            #endregion
+            #region Question 4
+            #region Part A)
+            //Belongs to the class itself, not to any specific object.
+            //Shared among all Order objects.
+            //There is only one copy of TotalOrders in memory.
+            //Every time a new Order is created, the same TotalOrders variable is incremented.
+            //string Item(non-static)
+            //Belongs to each object(instance).
+            //Every Order object has its own Item value.
+            //Stored separately for each object.
+            #endregion
+            #region B)
+            //no, it cannot
+            //Why?
+            //Item is an instance field.
+            //A static method does not belong to any object, so it doesn’t know which Item to use.
+            #endregion
+            #endregion
 
-    }
+        }
     }
 }
