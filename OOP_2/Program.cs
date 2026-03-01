@@ -151,13 +151,12 @@ namespace OOP_2
             #endregion
             #endregion
             #region Part 2
-            SeatLocation seat1 = new SeatLocation(3, 5);
-            Ticket ticket1 = new Ticket("Avengers", TicketType.VIP, seat1, 200);
-
-            Console.WriteLine($"Movie: {ticket1.MovieName}");
-            Console.WriteLine($"Seat: {ticket1.Seat}");
-            Console.WriteLine($"Type: {ticket1.Type}");
-            Console.WriteLine($"Price After Tax: {ticket1.PriceAfterTax}");
+//            SeatLocation seat1 = new SeatLocation(3, 5);
+//            Ticket ticket1 = new Ticket("Avengers", TicketType.VIP, seat1, 200);
+//\            Console.WriteLine($"Movie: {ticket1.MovieName}");
+//            Console.WriteLine($"Seat: {ticket1.Seat}");
+//            Console.WriteLine($"Type: {ticket1.Type}");
+//            Console.WriteLine($"Price After Tax: {ticket1.PriceAfterTax}");
             #endregion
 
         }
