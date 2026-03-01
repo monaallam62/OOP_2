@@ -1,4 +1,7 @@
-﻿namespace OOP_2
+﻿using System.Drawing;
+using OOP_2Properties;
+
+namespace OOP_2
 {
     #region Demo
     #region encapsulation
@@ -84,6 +87,22 @@
             #endregion
             #region Q1_C
             //Exposing public fields is bad because:It breaks encapsulation,anyone can modify code(no control over data changes),Business rules cannot be enforced
+            #endregion
+            #endregion
+            #region Question 2
+            #region Q2 Part1
+            //Field:Direct data storage,no validation,breaks encapsulation
+            //prperty:Controlled access,can validation,enforces encapsulation
+            #endregion
+            #region Part2
+            //A property provides controlled access to a field it can contain logic in get or set
+
+            #endregion
+            #region Part3
+            //Rectangle Rec=new Rectangle();
+            //Rec.Width = 7;
+            //Rec.Height = 8;
+            //Console.WriteLine($"The Area = {Rec.Area}");
             #endregion
             #endregion
         }
