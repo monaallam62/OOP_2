@@ -105,6 +105,33 @@ namespace OOP_2
             //Console.WriteLine($"The Area = {Rec.Area}");
             #endregion
             #endregion
-        }
+            #region Question 3
+            #region A)
+            //[int index]It is called an Indexer,It allows the class to behave like an array
+            #endregion
+            #region B)
+            //It will throw IndexOutOfRangeException cuz array 5 size from 0 ->4
+            //Add validation 
+            //set
+            //{
+            //    if (index >= 0 && index < names.Length)
+            //        names[index] = value;
+            //}
+
+            #endregion
+            #region C)
+            //Yes, a class can have multiple indexers they must differ by parameter type
+            //public string this[int index] { ... }
+            //public string this[string name]
+            //        {
+            //            get
+            //         {
+            // return names.FirstOrDefault(n => n == name);
+            //          }
+            //          }
+        #endregion
+        #endregion
+
+    }
     }
 }
